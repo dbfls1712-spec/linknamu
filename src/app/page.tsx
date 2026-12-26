@@ -1,4 +1,4 @@
-import LinkCard from "@/components/LinkCard";
+import LinkList from "@/components/LinkList";
 import ProfileHeader from "@/components/ProfileHeader";
 import ThemeToggle from "@/components/ThemeToggle";
 import { profile } from "@/data/profile";
@@ -22,9 +22,7 @@ export default function HomePage() {
 
         {/* 하단: 링크 카드 세로 배치 */}
         <section aria-label="링크 목록" className="mt-12 flex flex-col gap-5">
-          {profile.links.map((link) => (
-            <LinkCard key={link.id} link={link} />
-          ))}
+          <LinkList links={profile.links} />
         </section>
       </div>
     </main>

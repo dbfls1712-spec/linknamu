@@ -2,11 +2,18 @@
 
 import type { LinkItem } from "@/types/profile";
 
-type Props = { link: LinkItem };
+type Props = {
+  link: LinkItem;
+  /** 표시할 클릭 수 (데이터를 받기 전에는 0) */
+  count: number;
+  /** 클릭 시 부모가 로컬 카운트를 갱신할 때 사용 */
+  onClick?: () => void;
+};
 
-export default function LinkCard({ link }: Props) {
+export default function LinkCard({ link, count, onClick }: Props) {
   // 클릭 기록은 실패해도 링크 이동을 막지 않는다. keepalive로 페이지 이동 중에도 전송된다.
   const handleClick = () => {
+    onClick?.();
     fetch("/api/click", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -34,11 +41,16 @@ export default function LinkCard({ link }: Props) {
           </span>
         )}
       </span>
-      <span
-        aria-hidden
-        className="shrink-0 text-stone-400 transition group-hover:translate-x-0.5 group-hover:text-emerald-600 dark:group-hover:text-emerald-400"
-      >
-        →
+      <span className="flex shrink-0 items-center gap-3">
+        <span className="text-xs tabular-nums text-stone-400 dark:text-gray-500">
+          {count}회
+        </span>
+        <span
+          aria-hidden
+          className="text-stone-400 transition group-hover:translate-x-0.5 group-hover:text-emerald-600 dark:group-hover:text-emerald-400"
+        >
+          →
+        </span>
       </span>
     </a>
   );
