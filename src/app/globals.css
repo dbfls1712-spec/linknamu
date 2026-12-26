@@ -8,6 +8,13 @@
   }
 
   body {
-    @apply bg-gray-50 text-gray-900 antialiased dark:bg-gray-950 dark:text-gray-100;
+    @apply antialiased text-stone-800 dark:text-gray-100;
+    min-height: 100vh;
+    /* 따뜻한 크림 → 연한 민트 그라데이션 */
+    background: linear-gradient(160deg, #fff8ec 0%, #f5f6e8 50%, #e3f2e6 100%);
+  }
+
+  html.dark body {
+    background: linear-gradient(160deg, #1c1a17 0%, #16201b 60%, #0f1a15 100%);
   }
 }

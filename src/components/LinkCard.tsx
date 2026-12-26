@@ -22,21 +22,21 @@ export default function LinkCard({ link }: Props) {
       rel="noopener noreferrer"
       data-link-id={link.id}
       onClick={handleClick}
-      className="group flex w-full items-center justify-between gap-3 rounded-2xl border border-gray-200 bg-white px-5 py-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:border-gray-800 dark:bg-gray-900 dark:hover:border-indigo-500"
+      className="group flex w-full items-center justify-between gap-3 rounded-3xl border border-white/60 bg-white/50 px-6 py-5 text-left shadow-[0_8px_30px_rgba(120,90,40,0.08)] backdrop-blur-md transition duration-300 hover:bg-white/70 hover:shadow-[0_12px_36px_rgba(120,90,40,0.12)] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:border-white/10 dark:bg-white/5 dark:shadow-none dark:hover:bg-white/10"
     >
       <span className="min-w-0">
-        <span className="block truncate font-semibold text-gray-900 dark:text-gray-100">
+        <span className="block truncate font-semibold text-stone-900 dark:text-gray-100">
           {link.title}
         </span>
         {link.category && (
-          <span className="mt-0.5 block text-xs text-gray-500 dark:text-gray-400">
+          <span className="mt-0.5 block text-xs text-stone-500 dark:text-gray-400">
             {link.category}
           </span>
         )}
       </span>
       <span
         aria-hidden
-        className="shrink-0 text-gray-400 transition group-hover:translate-x-0.5 group-hover:text-indigo-500"
+        className="shrink-0 text-stone-400 transition group-hover:translate-x-0.5 group-hover:text-emerald-600 dark:group-hover:text-emerald-400"
       >
         →
       </span>

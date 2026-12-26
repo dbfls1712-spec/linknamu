@@ -30,7 +30,7 @@ export default function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label={isDark ? "라이트 모드로 전환" : "다크 모드로 전환"}
-      className="rounded-full border border-gray-200 bg-white p-2 text-lg leading-none shadow-sm transition hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:border-gray-700 dark:bg-gray-900"
+      className="rounded-full border border-white/60 bg-white/50 p-2 text-lg leading-none shadow-sm backdrop-blur-md transition hover:bg-white/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10"
     >
       {/* 마운트 전에는 아이콘을 비워 깜빡임과 hydration 불일치를 막는다 */}
       <span aria-hidden>{mounted ? (isDark ? "☀️" : "🌙") : ""}</span>
